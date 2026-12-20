@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.plusonehour.plus_one_hour"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
