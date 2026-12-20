@@ -1,0 +1,22 @@
+name: plus_one_hour
+description: Plus One Hour — orologio a 25 ore che scorre in 24 ore reali.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^23.2.0
+  shared_preferences: ^2.3.0
+  timezone: ^0.11.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

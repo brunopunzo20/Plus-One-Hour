@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plus One Hour — Home mockup</title>
+<style>
+  :root { --ink:#f4ecd8; --dim:rgba(244,236,216,.5); --gold:#ffb547; --ember:#ff6b3d; --night:#07070f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #030308; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  body { display: flex; align-items: center; justify-content: center; }
+  .phone {
+    width: 390px; height: 844px; border-radius: 48px; overflow: hidden; position: relative;
+    background: radial-gradient(120% 80% at 50% 0%, #1c1438 0%, #0b0a1a 45%, var(--night) 100%);
+    box-shadow: 0 0 0 10px #111, 0 30px 80px rgba(0,0,0,.7);
+  }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .5; animation: tw 4s ease-in-out infinite; }
+  @keyframes tw { 50% { opacity: .08; } }
+
+  .top { position: absolute; top: 58px; left: 0; right: 0; text-align: center; }
+  .brand { font-size: 11px; letter-spacing: .38em; text-transform: uppercase; color: var(--dim); }
+  .date { font-size: 13px; margin-top: 6px; color: var(--dim); letter-spacing: .04em; }
+
+  .dial { position: absolute; top: 150px; left: 50%; transform: translateX(-50%); width: 340px; height: 340px; }
+  .dial svg { width: 100%; height: 100%; overflow: visible; }
+
+  .readout { position: absolute; top: 528px; left: 0; right: 0; text-align: center; }
+  .digital { font-variant-numeric: tabular-nums; font-size: 46px; font-weight: 200; letter-spacing: .06em; }
+  .digital span { color: var(--gold); }
+  .sub { margin-top: 10px; font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .badge {
+    display: inline-block; margin-top: 16px; padding: 7px 16px; border-radius: 999px; font-size: 12px; letter-spacing: .12em;
+    background: linear-gradient(90deg, rgba(255,107,61,.2), rgba(255,181,71,.2)); border: 1px solid rgba(255,181,71,.45); color: var(--gold);
+  }
+
+  .dock { position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%); display: flex; gap: 26px; padding: 14px 26px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(10px); }
+  .dock div { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; letter-spacing: .05em; color: var(--dim); border: 1px solid rgba(255,255,255,.08); }
+  .dock div.on { color: #120b05; background: linear-gradient(135deg, var(--gold), var(--ember)); border: none; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="stars" id="stars"></div>
+  <div class="top">
+    <div class="brand">Plus One Hour</div>
+    <div class="date" id="date"></div>
+  </div>
+
+  <div class="dial">
+    <svg viewBox="-170 -170 340 340" aria-label="Orologio a 25 ore">
+      <defs>
+        <radialGradient id="face" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#221a44"/>
+          <stop offset="100%" stop-color="#0a0817"/>
+        </radialGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffd27a"/>
+          <stop offset="100%" stop-color="#ff6b3d"/>
+        </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- outer halo -->
+      <circle r="164" fill="none" stroke="rgba(255,181,71,.08)" stroke-width="1"/>
+      <!-- face -->
+      <circle r="150" fill="url(#face)" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+      <!-- progress ring: how far the 25h day has run -->
+      <circle id="prog" r="158" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"
+              stroke-dasharray="0 1000" transform="rotate(-90)" filter="url(#glow)"/>
+      <!-- 25 hour ticks -->
+      <g id="ticks"></g>
+      <!-- numerals -->
+      <g id="nums" font-size="11" fill="rgba(244,236,216,.55)" text-anchor="middle"></g>
+      <!-- the +1 hour, highlighted -->
+      <path id="plus" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+      <text id="plusLabel" font-size="10" letter-spacing="2" fill="#ffb547" text-anchor="middle">+1 ORA</text>
+      <!-- hands -->
+      <line id="hHour" x1="0" y1="10" x2="0" y2="-88" stroke="#f4ecd8" stroke-width="4" stroke-linecap="round"/>
+      <line id="hMin" x1="0" y1="14" x2="0" y2="-124" stroke="#f4ecd8" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+      <line id="hSec" x1="-6" y1="0" x2="0" y2="-138" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round" filter="url(#glow)"/>
+      <circle r="6" fill="url(#gold)"/>
+      <circle r="2" fill="#07070f"/>
+    </svg>
+  </div>
+
+  <div class="readout">
+    <div class="digital" id="digital"></div>
+    <div class="sub" id="sub"></div>
+    <div class="badge" id="badge" style="display:none">ULTIMA ORA · +1</div>
+  </div>
+
+  <div class="dock">
+    <div>LIST</div>
+    <div class="on">HOME</div>
+    <div>CAL</div>
+    <div>TIMER</div>
+  </div>
+</div>
+
+<script>
+  const N = 25;                       // hour slots on the dial
+  const DAY = N * 3600;               // fictional seconds per day
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const R = 150;
+
+  // Ticks, numerals and the +1 arc
+  const ticks = document.getElementById("ticks");
+  const nums = document.getElementById("nums");
+  const pt = (deg, r) => {
+    const a = (deg - 90) * Math.PI / 180;
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  };
+  for (let h = 0; h < N; h++) {
+    const deg = h / N * 360;
+    const major = h % 6 === 0;
+    const [x1, y1] = pt(deg, R - (major ? 22 : 12));
+    const [x2, y2] = pt(deg, R - 4);
+    const l = document.createElementNS(SVG_NS, "line");
+    l.setAttribute("x1", x1); l.setAttribute("y1", y1);
+    l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+    l.setAttribute("stroke", h === 24 ? "#ffb547" : "rgba(244,236,216," + (major ? ".6" : ".2") + ")");
+    l.setAttribute("stroke-width", major ? 2 : 1);
+    ticks.appendChild(l);
+    if (major) {
+      const [tx, ty] = pt(deg, R - 36);
+      const t = document.createElementNS(SVG_NS, "text");
+      t.setAttribute("x", tx); t.setAttribute("y", ty + 4);
+      t.textContent = h;
+      nums.appendChild(t);
+    }
+  }
+  // Highlight the 25th hour (slot 24), a warm arc from 24 to 25
+  const arcStart = pt(24 / N * 360, R - 2), arcEnd = pt(360, R - 2);
+  document.getElementById("plus").setAttribute("d",
+    `M ${arcStart[0]} ${arcStart[1]} A ${R-2} ${R-2} 0 0 1 ${arcEnd[0]} ${arcEnd[1]}`);
+  const pl = pt(24.5 / N * 360, R + 14);
+  const plLabel = document.getElementById("plusLabel");
+  plLabel.setAttribute("x", pl[0]); plLabel.setAttribute("y", pl[1] + 3);
+
+  // Stars
+  const st = document.getElementById("stars");
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 4) + "s";
+    st.appendChild(s);
+  }
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  const dateFmt = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long" });
+
+  function tick() {
+    const now = new Date();
+    const realSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds() + now.getMilliseconds() / 1000;
+    const fict = realSec * N / 24;           // fictional seconds since fictional midnight
+    const fH = Math.floor(fict / 3600);
+    const fM = Math.floor((fict % 3600) / 60);
+    const fS = Math.floor(fict % 60);
+
+    const frac = fict / DAY;                  // 0..1 across the 25h day
+    $("hHour").setAttribute("transform", `rotate(${frac * 360})`);
+    $("hMin").setAttribute("transform", `rotate(${((fict % 3600) / 3600) * 360})`);
+    $("hSec").setAttribute("transform", `rotate(${((fict % 60) / 60) * 360})`);
+
+    // progress ring (circumference 2πr with r=158)
+    const C = 2 * Math.PI * 158;
+    $("prog").setAttribute("stroke-dasharray", `${frac * C} ${C}`);
+
+    $("digital").innerHTML = `${pad(fH)}<span>:</span>${pad(fM)}<span>:</span>${pad(fS)}`;
+    const realH = now.getHours(), realM = now.getMinutes(), realS = now.getSeconds();
+    $("sub").textContent = `ora reale ${pad(realH)}:${pad(realM)}:${pad(realS)}`;
+    $("badge").style.display = fH === 24 ? "inline-block" : "none";
+    $("date").textContent = dateFmt.format(now);
+    requestAnimationFrame(tick);
+  }
+  tick();
+</script>
+</body>
+</html>
